@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App List</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1>New Posts</h1>
+    
+   <% posts.forEach((post)=> { %>
+     <div class="post">
+        <h3 style="margin: 10px 10px;"><%= post.title %></h3>
+        <h3 style="margin:10px 10px;"><%= post.content %></h3>
+        <p></p>
+  
+        <a href='/postdetail/<%= post.id %>'><button class="button">See Detail</button></a>
+        <a href='/edit/<%= post.id %>'><button class="button">Edit</button></a>
+       <form action="/delete/<%= post.id %>" method="POST" style="display:inline;">
+      <button type="submit"  class='button' style="background:#f03e3e;color:white">Delete</button>
+    </form>
+   </div>
+ <% }) %>
+
+
+ <a href="/newPost" style="color:red;"><button class="btn">New Post</button></a></button>
+
+    
+</body>
+</html>
